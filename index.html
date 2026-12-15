@@ -187,6 +187,120 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Ar
 
 /* 課程分類顏色 */
 .cat-open{background:var(--bg2);color:var(--t2);border-left:3px dashed var(--wm3);font-style:italic}
+/* ── 草綠與淺咖：手作生活誌部落格 ── */
+:root {
+  --coffee-light: #f9f6f0;
+  --coffee-mid: #e6dcce;
+  --coffee-dark: #8a735c;
+  --coffee-deep: #4a3b32;
+}
+
+.blog-stream {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.blog-entry-card {
+  background: var(--coffee-light);
+  border: 1px solid var(--coffee-mid);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-entry-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--sg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.blog-entry-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sgm);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(74, 124, 89, 0.08);
+}
+
+.blog-entry-card:hover::before { opacity: 1; }
+
+.blog-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  background: var(--sgl);
+  color: var(--sgd);
+  border: 1px solid rgba(74, 124, 89, 0.25);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.blog-date-text {
+  font-size: 12px;
+  color: var(--coffee-dark);
+  letter-spacing: 0.5px;
+}
+
+.blog-entry-title {
+  font-family: "PingFang TC", "Songti TC", "Noto Serif TC", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sgd);
+  margin: 10px 0 8px;
+  line-height: 1.45;
+  letter-spacing: 0.5px;
+}
+
+.blog-entry-snippet {
+  font-size: 14px;
+  color: var(--coffee-deep);
+  line-height: 1.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0.9;
+}
+
+.blog-read-more {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--coffee-dark);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.15s;
+}
+
+.blog-entry-card:hover .blog-read-more { color: var(--sgd); }
+
+.blog-reading-view {
+  font-family: "Songti TC", "Noto Serif TC", serif;
+  font-size: 15.5px;
+  line-height: 2.1;
+  color: var(--coffee-deep);
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: 0.5rem 0.25rem;
+}
+
+.blog-reading-view p {
+  margin-bottom: 1.4rem;
+  text-indent: 2em;
+  letter-spacing: 0.4px;
+}
 </style>
 
 <!-- ══ 登入頁（含學生註冊）══ -->
@@ -264,6 +378,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Ar
   <div class="tab-bar">
     <button class="tb active" id="stab-month" onclick="sTab('month')">📅 月行事曆</button>
     <button class="tb" id="stab-week" onclick="sTab('week')">🗓 周行事曆</button>
+    <button class="tb" id="stab-blog" onclick="sTab('blog')">📖 隨筆體悟</button>
   </div>
   <div class="view active" id="sv-month">
     <div class="cal-nav">
@@ -285,6 +400,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Ar
       <button class="nav-btn" onclick="chW(1)">下週 ›</button>
     </div>
     <div class="wscroll"><div class="wg" id="wgrid"></div></div>
+  </div>
+  <!-- ══ 學生頁：隨筆體悟（草綠與淺咖風格） ══ -->
+  <div class="view" id="sv-blog">
+    <div style="text-align:center; padding: 1.5rem 0 2rem;">
+      <div style="display:inline-block; font-size:11px; color:var(--coffee-dark); background:var(--coffee-light); border:1px solid var(--coffee-mid); padding:4px 14px; border-radius:20px; margin-bottom:8px;">
+        🌿 漫步、呼吸與日常隨筆
+      </div>
+      <h2 style="font-family:'Songti TC', serif; font-size: 24px; color: var(--sgd); letter-spacing: 1px; margin-bottom: 6px;">
+        靜下心來的片刻
+      </h2>
+      <p style="font-size: 13px; color: var(--coffee-dark);">記錄瑜珈墊之外的體悟，與生活溫柔對話。</p>
+    </div>
+    <div class="blog-stream" id="blog-posts-stream"></div>
   </div>
 </div>
 </div>
@@ -313,6 +441,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Ar
     <button class="tb" id="atab-stu" onclick="aTab('stu')">🧘 學生帳號</button>
     <button class="tb" id="atab-teachers" onclick="aTab('teachers')" style="display:none">👩‍🏫 教師帳號</button>
     <button class="tb" id="atab-my-schedule" onclick="aTab('my-schedule')" style="display:none">📋 我的課程預約</button>
+    <button class="tb" id="atab-blog" onclick="aTab('blog')">✍️ 隨筆發布</button>
   </div>
   <div class="view active" id="av-ov"></div>
   <div class="view" id="av-names">
@@ -475,6 +604,47 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Ar
   <div class="view" id="av-stu"></div>
   <div class="view" id="av-teachers"></div>
   <div class="view" id="av-my-schedule"></div>
+ <!-- ══ 後台：隨筆發布與管理 ══ -->
+<div class="view" id="av-blog">
+  <div class="acard" style="max-width:800px; margin: 0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <h3 style="margin-bottom:0;">✍️ 書寫新隨筆</h3>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <button class="btn-sm" style="padding:6px 12px;" onclick="window.exportPostsJSON()">📥 匯出隨筆備份</button>
+        <button class="btn-sm" style="padding:6px 12px;" onclick="document.getElementById('import-post-file').click()">📤 匯入隨筆</button>
+        <input type="file" id="import-post-file" accept=".json" style="display:none" onchange="window.importPostsJSON(event)">
+        <button class="btn-p" id="save-post-btn" style="width:auto; padding:7px 18px;" onclick="window.saveBlogPost()">發布隨筆</button>
+      </div>
+    </div>
+    <div class="fg">
+      <label>文章標題 ＊</label>
+      <input type="text" id="post-title" placeholder="例：清晨海風裡的深呼吸">
+    </div>
+    <div class="ig2">
+      <div class="fg">
+        <label>分類主題</label>
+        <select id="post-tag">
+          <option value="身心覺察">🌿 身心覺察</option>
+          <option value="山海生活">🌊 山海生活</option>
+          <option value="日常沉思">☕ 日常沉思</option>
+          <option value="瑜珈心法">🧘 瑜珈心法</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>發布日期</label>
+        <input type="date" id="post-date">
+      </div>
+    </div>
+    <div class="fg">
+      <label>隨筆內容 ＊（按兩次 Enter 鍵可自動分成優雅段落）</label>
+      <textarea id="post-content" rows="9" placeholder="寫下今天在呼吸、自然或生活中的發現..."></textarea>
+    </div>
+    <div id="blog-admin-msg"></div>
+
+    <div class="section-hdr" style="margin-top:24px;">📚 已發布的隨筆列表</div>
+    <div id="admin-blog-list"></div>
+  </div>
+</div>
 </div>
 </div>
 
@@ -519,6 +689,8 @@ let slots=[],bookings=[],courseNames={beginner:[],advanced:[],equipment:[]},teac
 let currentStudentId='',currentStudentName='',currentStudentData=null; //
 let currentRole=''; // 'superadmin' | 'teacher' | 'student' | ''
 let unsubSlots=null,unsubBookings=null,unsubSettings=null,unsubTeachers=null,unsubStudents=null,unsubTeacherAccounts=null;
+let healthTags = ['五十肩/肩頸', '下背/腰椎', '膝蓋不適', '手腕舊傷', '手術復原中', '孕期/產後', '初學零基礎'];
+let unsubHealthTags = null;
 let isAdmin=false;
 // ── 主管理者 Email（只有這個帳號是 superadmin）──
 const SUPER_ADMIN_EMAIL='sempiternalclass@gmail.com';
@@ -898,8 +1070,8 @@ window.doLogout=async function(){
   goStu();
 };
 function unsubAll(){
-  [unsubSlots,unsubBookings,unsubSettings,unsubTeachers,unsubStudents,unsubTeacherAccounts].forEach(u=>{if(u)u();});
-  unsubSlots=unsubBookings=unsubSettings=unsubTeachers=unsubStudents=unsubTeacherAccounts=null;
+  [unsubSlots,unsubBookings,unsubSettings,unsubTeachers,unsubStudents,unsubTeacherAccounts,unsubHealthTags].forEach(u=>{if(u)u();});
+  unsubSlots=unsubBookings=unsubSettings=unsubTeachers=unsubStudents=unsubTeacherAccounts=unsubHealthTags=null;
 }
 
 // ── Auth 狀態 ──
@@ -1204,6 +1376,15 @@ function startAdminListeners(){
     unsubTeacherAccounts=onSnapshot(query(colTA,orderBy("createdAt","desc")),snap=>{
       teacherAccounts=snap.docs.map(d=>({id:d.id,...d.data()}));
       if(document.getElementById('av-teachers').classList.contains('active')) renderTeacherAccounts();
+    });
+  }
+  if(!unsubHealthTags){
+    unsubHealthTags = onSnapshot(doc(db, "settings", "healthTags"), snap => {
+      if(snap.exists() && Array.isArray(snap.data().list)){
+        healthTags = snap.data().list;
+      } else {
+        setDoc(doc(db, "settings", "healthTags"), { list: healthTags });
+      }
     });
   }
 }
@@ -1959,13 +2140,100 @@ window.saveEditBk=async function(bid){
 };
 
 // ── 後台學生清單渲染（安全穩定版）──
+// ── 產生可勾選、可新增、可刪除的身體狀況標籤選擇器 ──
+function buildHealthTagsManager(selectedTags = [], containerId = 'health-tags-box') {
+  const chipsHtml = healthTags.map(tag => {
+    const isChecked = selectedTags.includes(tag);
+    const safeTag = tag.replace(/'/g, "\\'");
+    return `
+      <div style="display:inline-flex; align-items:center; border-radius:16px; border:1px solid ${isChecked ? '#cf1322' : 'var(--bd)'}; background:${isChecked ? '#fff1f0' : 'var(--bg2)'}; color:${isChecked ? '#cf1322' : 'var(--t1)'}; font-size:12px; padding:3px 8px; gap:4px;">
+        <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-weight:${isChecked ? '600' : 'normal'}; margin:0;">
+          <input type="checkbox" value="${tag}" ${isChecked ? 'checked' : ''} style="width:auto; accent-color:#cf1322;"
+            onchange="const box=this.closest('div'); box.style.background=this.checked?'#fff1f0':'var(--bg2)'; box.style.borderColor=this.checked?'#cf1322':'var(--bd)'; box.style.color=this.checked?'#cf1322':'var(--t1)'; this.parentElement.style.fontWeight=this.checked?'600':'normal';">
+          <span>${tag}</span>
+        </label>
+        <button type="button" onclick="window.deleteHealthTag('${safeTag}', '${containerId}')" title="從預設清單刪除此標籤"
+          style="background:none; border:none; cursor:pointer; color:inherit; opacity:0.6; font-size:13px; line-height:1; padding:0 2px;">×</button>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div id="${containerId}-wrap">
+      <div id="${containerId}" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; margin-bottom:8px;">
+        ${chipsHtml || '<span style="font-size:12px;color:var(--t2)">尚無預設標籤，請在下方新增</span>'}
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="${containerId}-new" placeholder="輸入新標籤（例：脊椎側彎）" style="padding:5px 10px; font-size:12px;"
+          onkeydown="if(event.key==='Enter'){ event.preventDefault(); window.addHealthTag('${containerId}'); }">
+        <button type="button" class="btn-sm" style="white-space:nowrap; background:var(--sgl); color:var(--sgd); border-color:var(--sg);"
+          onclick="window.addHealthTag('${containerId}')">＋ 新增標籤</button>
+      </div>
+    </div>
+  `;
+}
+
+function getSelectedHealthTags(containerId) {
+  const box = document.getElementById(containerId);
+  if (!box) return [];
+  return Array.from(box.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+}
+
+window.addHealthTag = async function(containerId) {
+  const inp = document.getElementById(`${containerId}-new`);
+  const val = inp ? inp.value.trim() : '';
+  if (!val) return;
+  if (healthTags.includes(val)) {
+    alert(`「${val}」已經在標籤清單中囉！`);
+    return;
+  }
+
+  const currentChecked = getSelectedHealthTags(containerId);
+  const updatedList = [...healthTags, val];
+  healthTags = updatedList;
+  currentChecked.push(val);
+
+  const wrap = document.getElementById(`${containerId}-wrap`);
+  if (wrap) wrap.outerHTML = buildHealthTagsManager(currentChecked, containerId);
+
+  try {
+    await setDoc(doc(db, "settings", "healthTags"), { list: updatedList });
+  } catch (e) {
+    alert('儲存標籤失敗：' + e.message);
+  }
+};
+
+window.deleteHealthTag = async function(tag, containerId) {
+  if (!confirm(`確定要從預設標籤庫中移除「${tag}」嗎？`)) return;
+
+  const currentChecked = getSelectedHealthTags(containerId).filter(t => t !== tag);
+  const updatedList = healthTags.filter(t => t !== tag);
+  healthTags = updatedList;
+
+  const wrap = document.getElementById(`${containerId}-wrap`);
+  if (wrap) wrap.outerHTML = buildHealthTagsManager(currentChecked, containerId);
+
+  try {
+    await setDoc(doc(db, "settings", "healthTags"), { list: updatedList });
+  } catch (e) {
+    alert('刪除標籤失敗：' + e.message);
+  }
+};
+
+// ── 後台學生清單渲染 ──
 function renderStudents(){
   const el = document.getElementById('av-stu');
   if(!el) return;
   let html = '<div class="acard">' +
     '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">' +
       '<h3 style="margin-bottom:0">🧘 學生帳號（' + students.length + ' 位）</h3>' +
-      (can('stu','create') ? '<button class="btn-p" style="width:auto;padding:7px 16px;font-size:13px" onclick="window.openAddStudent()">＋ 新增學生</button>' : '') +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' +
+        '<button class="btn-sm" style="padding:6px 12px" onclick="window.exportStudentsCSV()" title="下載 Excel 表格檢視">📊 匯出 CSV</button>' +
+        '<button class="btn-sm" style="padding:6px 12px" onclick="window.exportStudentsJSON()" title="完整備份（含購買紀錄與堂數）">📥 匯出備份</button>' +
+        (can('stu','create') ? '<button class="btn-sm" style="padding:6px 12px" onclick="document.getElementById(\'import-stu-file\').click()">📤 匯入還原</button>' : '') +
+        '<input type="file" id="import-stu-file" accept=".json" style="display:none" onchange="window.importStudentsJSON(event)">' +
+        (can('stu','create') ? '<button class="btn-p" style="width:auto;padding:7px 16px;font-size:13px" onclick="window.openAddStudent()">＋ 新增學生</button>' : '') +
+      '</div>' +
     '</div>';
 
   if(!students.length){
@@ -1980,14 +2248,20 @@ function renderStudents(){
       const sNick = s.nickname ? ' <span style="font-size:12px;color:var(--t2)">（' + s.nickname + '）</span>' : '';
       const sPhone = s.phone || '—';
       const sEmail = s.email || '—';
-      const sNote = s.note ? '<div class="student-meta" style="color:#7a5500;font-size:11px">📝 ' + s.note + '</div>' : '';
+
+      const tagsHtml = (s.tags && s.tags.length)
+        ? '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">' +
+            s.tags.map(t => `<span style="font-size:11px;background:#fff1f0;color:#cf1322;border:1px solid #ffa39e;padding:2px 8px;border-radius:12px;font-weight:600">🩺 ${t}</span>`).join('') +
+          '</div>'
+        : '';
+
 
       html += '<div class="student-card">' +
         '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
           '<div style="flex:1;min-width:200px">' +
             '<div class="student-name">' + sName + sNick + '</div>' +
             '<div class="student-meta">📱 ' + sPhone + ' &nbsp;|&nbsp; 📧 ' + sEmail + '</div>' +
-            sNote +
+            tagsHtml +
             '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px">' +
               '<div style="padding:6px;border-radius:var(--radius);background:#fff8e6;text-align:center">' +
                 '<div style="font-size:16px;font-weight:700;color:#b78103">' + (qU - uU) + '</div>' +
@@ -2023,36 +2297,45 @@ function renderStudents(){
   el.innerHTML = html;
 }
 
-// ── 後台新增學生彈窗（已加入通用堂數輸入框）──
+// ── 後台新增學生彈窗 ──
 window.openAddStudent = function(){
   if(!can('stu','create')){ alert('您沒有新增學生帳號的權限'); return; }
   document.getElementById('mo-title').textContent = '新增學生帳號';
   document.getElementById('mo-meta').textContent = '學生以姓名＋手機登入系統';
   document.getElementById('mo-body').innerHTML =
-    '<div class="ig2">' +
-      '<div class="fg"><label>姓名 ＊</label><input type="text" id="as-name" placeholder="真實姓名"></div>' +
-      '<div class="fg"><label>暱稱</label><input type="text" id="as-nick" placeholder="選填"></div>' +
-    '</div>' +
-    '<div class="ig2">' +
-      '<div class="fg"><label>手機 ＊（登入用）</label><input type="tel" id="as-phone" placeholder="09xxxxxxxx" maxlength="10"></div>' +
-      '<div class="fg"><label>Email</label><input type="email" id="as-email" placeholder="選填"></div>' +
-    '</div>' +
-    '<div class="section-hdr" style="margin-top:6px">購買課程次數設定</div>' +
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
-      '<div class="fg"><label style="color:#b78103;font-weight:600">🌟 通用堂數</label><input type="number" id="as-qU" min="0" value="0"></div>' +
-      '<div class="fg"><label style="color:#2d6a2d;font-weight:600">🟢 初級堂數</label><input type="number" id="as-qB" min="0" value="0"></div>' +
-      '<div class="fg"><label style="color:#8a4000;font-weight:600">🟠 進階堂數</label><input type="number" id="as-qA" min="0" value="0"></div>' +
-      '<div class="fg"><label style="color:#5a1a8a;font-weight:600">🟣 器具堂數</label><input type="number" id="as-qE" min="0" value="0"></div>' +
-    '</div>' +
-    '<div style="display:flex;gap:8px;margin-top:8px">' +
-      '<button class="btn-g" onclick="closeMo()">取消</button>' +
-      '<button class="btn-p" id="as-btn" onclick="window.doAddStudent()" style="margin-top:0">＋ 建立帳號</button>' +
-    '</div>' +
-    '<div id="as-msg" class="err-msg"></div>';
+    '<div style="max-height:70vh;overflow-y:auto;padding-right:4px">' +
+      '<div class="ig2">' +
+        '<div class="fg"><label>姓名 ＊</label><input type="text" id="as-name" placeholder="真實姓名"></div>' +
+        '<div class="fg"><label>暱稱</label><input type="text" id="as-nick" placeholder="選填"></div>' +
+      '</div>' +
+      '<div class="ig2">' +
+        '<div class="fg"><label>手機 ＊（登入用）</label><input type="tel" id="as-phone" placeholder="09xxxxxxxx" maxlength="10"></div>' +
+        '<div class="fg"><label>Email</label><input type="email" id="as-email" placeholder="選填"></div>' +
+      '</div>' +
+      '<div class="fg">' +
+        '<label>🩺 身體狀況標籤（可複選、新增或刪除）</label>' +
+        buildHealthTagsManager([], 'as-tags-box') +
+      '</div>' +
+      '<div class="fg">' +
+        '<label>📝 詳細備註（舊傷細節、手術紀錄等）</label>' +
+        '<textarea id="as-note" rows="2" placeholder="例：2025年右膝前十字韌帶手術，避免深蹲壓迫"></textarea>' +
+      '</div>' +
+      '<div class="section-hdr" style="margin-top:6px">購買課程次數設定</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+        '<div class="fg"><label style="color:#b78103;font-weight:600">🌟 通用堂數</label><input type="number" id="as-qU" min="0" value="0"></div>' +
+        '<div class="fg"><label style="color:#2d6a2d;font-weight:600">🟢 初級堂數</label><input type="number" id="as-qB" min="0" value="0"></div>' +
+        '<div class="fg"><label style="color:#8a4000;font-weight:600">🟠 進階堂數</label><input type="number" id="as-qA" min="0" value="0"></div>' +
+        '<div class="fg"><label style="color:#5a1a8a;font-weight:600">🟣 器具堂數</label><input type="number" id="as-qE" min="0" value="0"></div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px">' +
+        '<button class="btn-g" onclick="closeMo()">取消</button>' +
+        '<button class="btn-p" id="as-btn" onclick="window.doAddStudent()" style="margin-top:0">＋ 建立帳號</button>' +
+      '</div>' +
+      '<div id="as-msg" class="err-msg"></div>' +
+    '</div>';
   openMo();
 };
 
-// ── 寫入資料庫（同步寫入通用堂數）──
 window.doAddStudent = async function(){
   const name = document.getElementById('as-name').value.trim();
   const phone = document.getElementById('as-phone').value.trim().replace(/-/g,'');
@@ -2072,6 +2355,8 @@ window.doAddStudent = async function(){
       nickname: document.getElementById('as-nick').value.trim(),
       phone,
       email: document.getElementById('as-email').value.trim(),
+      tags: getSelectedHealthTags('as-tags-box'),
+      note: document.getElementById('as-note').value.trim(),
       quotaUniversal: parseInt(document.getElementById('as-qU').value) || 0,
       quotaBeginner: parseInt(document.getElementById('as-qB').value) || 0,
       quotaAdvanced: parseInt(document.getElementById('as-qA').value) || 0,
@@ -2092,7 +2377,7 @@ window.doAddStudent = async function(){
   }
 };
 
-// ── 後台修改學生資料彈窗（包含 4 大類別堂數與購買選項）──
+// ── 後台修改學生資料彈窗（共 4 分頁：基本資料 / 課程次數 / 購買紀錄 / 上課紀錄）──
 window.openEditStudent = function(sid){
   if(!can('stu','edit')){ alert('您沒有修改權限'); return; }
   const s = students.find(x => x.id === sid);
@@ -2114,17 +2399,46 @@ window.openEditStudent = function(sid){
         '</div>').join('')
     : '<div style="font-size:12px;color:var(--t2);padding:8px 0">尚無購買紀錄</div>';
 
+  const todayStr = dStr(TODAY);
+  const stuBookings = bookings
+    .filter(b => b.studentId === sid || (s.phone && b.phone === s.phone))
+    .sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+
+  const deductLabels = {
+    universal: '<span style="font-size:10px;background:#fff8e6;color:#b78103;padding:2px 6px;border-radius:4px;margin-left:4px">扣通用</span>',
+    specific: '<span style="font-size:10px;background:#e8f5e8;color:#2d6a2d;padding:2px 6px;border-radius:4px;margin-left:4px">扣專屬</span>'
+  };
+
+  const historyRows = stuBookings.length
+    ? stuBookings.map(b => {
+        const isPast = (b.date || '') < todayStr;
+        const statusBadge = isPast
+          ? '<span class="itag" style="background:var(--wm3);color:var(--t2)">已完課</span>'
+          : '<span class="badge bsage">即將到來</span>';
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg2);border-radius:var(--radius);margin-bottom:6px;font-size:12px;${isPast ? 'opacity:0.8;' : ''}">
+            <div>
+              <div style="font-weight:700;color:var(--t1)">${b.courseName || '瑜珈課程'}${deductLabels[b.deductType] || ''}</div>
+              <div style="font-size:11px;color:var(--sgd);margin-top:2px">📅 ${b.date} 🕐 ${b.time} · 👤 ${b.teacher || '—'}</div>
+            </div>
+            ${statusBadge}
+          </div>
+        `;
+      }).join('')
+    : '<div style="font-size:12px;color:var(--t2);padding:16px 0;text-align:center">尚無任何上課或預約紀錄</div>';
+
   document.getElementById('mo-title').textContent = '修改學生資料';
   document.getElementById('mo-meta').textContent = (s.name || '') + ' · ' + (s.phone || '');
   document.getElementById('mo-body').innerHTML =
     '<div style="display:flex;border:1px solid var(--bd);border-radius:var(--radius);overflow:hidden;margin-bottom:14px">' +
-      '<button id="stu-tab-info" onclick="switchStuEditTab(\'info\')" style="flex:1;padding:7px;font-size:12px;border:none;background:var(--sgd);color:#fff;cursor:pointer;font-weight:500">基本資料</button>' +
-      '<button id="stu-tab-quota" onclick="switchStuEditTab(\'quota\')" style="flex:1;padding:7px;font-size:12px;border:none;background:transparent;color:var(--t2);cursor:pointer">課程次數</button>' +
-      '<button id="stu-tab-purchase" onclick="switchStuEditTab(\'purchase\')" style="flex:1;padding:7px;font-size:12px;border:none;background:transparent;color:var(--t2);cursor:pointer">購買紀錄</button>' +
+      '<button id="stu-tab-info" onclick="switchStuEditTab(\'info\')" style="flex:1;padding:7px 4px;font-size:12px;border:none;background:var(--sgd);color:#fff;cursor:pointer;font-weight:600">基本資料</button>' +
+      '<button id="stu-tab-quota" onclick="switchStuEditTab(\'quota\')" style="flex:1;padding:7px 4px;font-size:12px;border:none;background:transparent;color:var(--t2);cursor:pointer">課程次數</button>' +
+      '<button id="stu-tab-purchase" onclick="switchStuEditTab(\'purchase\')" style="flex:1;padding:7px 4px;font-size:12px;border:none;background:transparent;color:var(--t2);cursor:pointer">購買紀錄</button>' +
+      '<button id="stu-tab-history" onclick="switchStuEditTab(\'history\')" style="flex:1;padding:7px 4px;font-size:12px;border:none;background:transparent;color:var(--t2);cursor:pointer">上課紀錄 (' + stuBookings.length + ')</button>' +
     '</div>' +
 
     '<!-- 1. 基本資料 -->' +
-    '<div id="stu-edit-info">' +
+    '<div id="stu-edit-info" style="max-height:65vh;overflow-y:auto;padding-right:4px">' +
       '<div class="ig2">' +
         '<div class="fg"><label>姓名 ＊</label><input type="text" id="es-name" value="' + (s.name || '') + '"></div>' +
         '<div class="fg"><label>暱稱</label><input type="text" id="es-nick" value="' + (s.nickname || '') + '"></div>' +
@@ -2132,6 +2446,14 @@ window.openEditStudent = function(sid){
       '<div class="ig2">' +
         '<div class="fg"><label>手機 ＊</label><input type="tel" id="es-phone" value="' + (s.phone || '') + '" maxlength="10"></div>' +
         '<div class="fg"><label>Email</label><input type="email" id="es-email" value="' + (s.email || '') + '"></div>' +
+      '</div>' +
+      '<div class="fg">' +
+        '<label>🩺 身體狀況標籤（可複選、新增或刪除）</label>' +
+        buildHealthTagsManager(s.tags || [], 'es-tags-box') +
+      '</div>' +
+      '<div class="fg">' +
+        '<label>📝 詳細備註</label>' +
+        '<textarea id="es-note" rows="3" placeholder="例：2025年右膝前十字韌帶手術，避免深蹲壓迫">' + (s.note || '') + '</textarea>' +
       '</div>' +
       '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn-g" onclick="closeMo()">取消</button><button class="btn-p" id="es-btn" onclick="window.saveEditStudent(\'' + sid + '\')" style="margin-top:0">儲存資料</button></div>' +
       '<div id="es-msg" class="err-msg"></div>' +
@@ -2193,11 +2515,18 @@ window.openEditStudent = function(sid){
         '<button class="btn-p" onclick="window.addPurchase(\'' + sid + '\')" style="margin-top:0">確認新增方案</button>' +
         '<div id="pr-msg" class="err-msg"></div>' +
       '</div>' +
+    '</div>' +
+
+    '<!-- 4. 上課紀錄 -->' +
+    '<div id="stu-edit-history" style="display:none">' +
+      '<div style="font-size:12px;color:var(--t2);margin-bottom:8px">共 <strong>' + stuBookings.length + '</strong> 筆紀錄（依時間由新到舊排列）：</div>' +
+      '<div style="max-height:55vh;overflow-y:auto;padding-right:4px">' + historyRows + '</div>' +
+      '<button class="btn-g" style="width:100%;margin-top:12px" onclick="closeMo()">關閉</button>' +
     '</div>';
+
   openMo();
 };
 
-// ── 儲存修改的基本資料 ──
 window.saveEditStudent = async function(sid){
   if(!can('stu','edit')){ alert('您沒有修改權限'); return; }
   const name = document.getElementById('es-name').value.trim();
@@ -2212,7 +2541,9 @@ window.saveEditStudent = async function(sid){
       name,
       nickname: document.getElementById('es-nick').value.trim(),
       phone,
-      email: document.getElementById('es-email').value.trim()
+      email: document.getElementById('es-email').value.trim(),
+      tags: getSelectedHealthTags('es-tags-box'),
+      note: document.getElementById('es-note').value.trim()
     });
     closeMo();
   } catch(e) {
@@ -2220,9 +2551,9 @@ window.saveEditStudent = async function(sid){
     btn.disabled = false; btn.textContent = '儲存資料';
   }
 };
-// ── 學生彈窗子分頁切換（基本資料 / 課程次數 / 購買紀錄）──
+
 window.switchStuEditTab = function(tab){
-  ['info', 'quota', 'purchase'].forEach(t => {
+  ['info', 'quota', 'purchase', 'history'].forEach(t => {
     const el = document.getElementById('stu-edit-' + t);
     const btn = document.getElementById('stu-tab-' + t);
     if (el) el.style.display = (t === tab) ? 'block' : 'none';
@@ -2904,7 +3235,7 @@ window.updateBkQuotaHint = function(){
   }
 };
 
-// ── 送出預約（自動選擇扣除專屬或通用額度，精準同步體驗堂數）──
+// ── 送出預約（未登入時自動偵測已註冊學員，並直接提示跳轉登入）──
 window.submitBk = async function(sid){
   const s = slots.find(x => x.id === sid);
   const err = document.getElementById('bk-err');
@@ -2919,7 +3250,7 @@ window.submitBk = async function(sid){
   const isStudentLoggedIn = !!(currentStudentId && currentStudentData);
   let stuName = '', stuPhone = '';
   let deductType = '';
-  let guestBookedCount = 0; // 記錄訪客目前資料庫真實筆數
+  let guestBookedCount = 0;
   const cat = getCatByName(course);
 
   if(isStudentLoggedIn){
@@ -2947,7 +3278,29 @@ window.submitBk = async function(sid){
     if(!stuName || !stuPhone){ if(err){ err.className='msg-err'; err.textContent='請填寫姓名與手機號碼'; } return; }
     if(!/^09\d{8}$/.test(stuPhone)){ if(err){ err.className='msg-err'; err.textContent='手機格式錯誤，請輸入 09xxxxxxxx'; } return; }
 
-    // 優先以 Firestore 資料庫真實筆數為準，讀取失敗才回退 localStorage
+    // 1. 先比對 students 資料庫是否已註冊
+    try {
+      const stuSnap = await getDocs(query(colStudents, where("phone", "==", stuPhone)));
+      if (!stuSnap.empty) {
+        const regStu = stuSnap.docs[0].data();
+        const targetName = regStu.name || stuName;
+        if (err) {
+          err.className = '';
+          err.innerHTML = `
+            <div style="background:#fff8e6; border:1px solid #ffd591; color:#874d00; padding:12px; border-radius:8px; margin-top:10px; text-align:left; font-size:13px; line-height:1.6;">
+              <div><strong>⚠️ 偵測到您已是正式會員！請先登入帳號以扣除課程堂數。</strong></div>
+              <div style="font-size:12px; margin-top:2px; opacity:0.85;">已為您準備好登入資料，點擊下方按鈕即可自動帶入：</div>
+              <button class="btn-p" style="margin-top:8px; padding:8px 12px; font-size:13px;" onclick="window.redirectToStuLogin('${targetName.replace(/'/g, "\\'")}', '${stuPhone}')">
+                🧘 前往學生登入（自動填入 ${targetName}）
+              </button>
+            </div>
+          `;
+        }
+        return;
+      }
+    } catch(e) {}
+
+    // 2. 若未註冊，才依體驗客計算 3 堂上限
     try {
       const snap = await getDocs(query(colBookings, where("phone", "==", stuPhone)));
       guestBookedCount = snap.size;
@@ -2968,7 +3321,6 @@ window.submitBk = async function(sid){
   btn.disabled = true; btn.textContent = '預約中…';
 
   try {
-    // 1. 若為登入學生，依判定扣除對應堂數
     if(isStudentLoggedIn){
       const stu = currentStudentData;
       if(deductType === 'specific'){
@@ -2983,7 +3335,6 @@ window.submitBk = async function(sid){
       }
     }
 
-    // 2. 寫入預約紀錄
     await addDoc(colBookings, {
       studentId: isStudentLoggedIn ? currentStudentId : '',
       isGuest: !isStudentLoggedIn,
@@ -3002,12 +3353,10 @@ window.submitBk = async function(sid){
 
     if(!isStudentLoggedIn) recordGuestBooking(stuPhone, s.id);
 
-    // 3. 更新時段已預約人數
     const upd = { booked: s.booked + 1 };
     if(!s.name) upd.name = course;
     await updateDoc(doc(db, "slots", s.id), upd);
 
-    // 4. 成功畫面（以資料庫筆數 + 1 準確顯示已用堂數）
     const totalGuestUsed = guestBookedCount + 1;
     const noticeText = isStudentLoggedIn
       ? (deductType === 'specific' ? '（已扣除 1 堂數）' : '（已扣除 1 堂通用堂數）')
@@ -3028,12 +3377,362 @@ window.submitBk = async function(sid){
   }
 };
 
+// ── 跳轉至學生登入頁面並自動填入姓名與手機 ──
+window.redirectToStuLogin = function(name, phone) {
+  closeMo();
+  goStuLoginPage();
+  const nameEl = document.getElementById('slu-name');
+  const phoneEl = document.getElementById('slu-phone');
+  if (nameEl) nameEl.value = name;
+  if (phoneEl) phoneEl.value = phone;
+};
+
 function openMo(){document.getElementById('modal').classList.add('open');}
 function closeMo(){document.getElementById('modal').classList.remove('open');}
 window.closeMo=closeMo;
 window.closeMoOuter=function(e){if(e.target===document.getElementById('modal'))closeMo();};
 window.chM=function(d){curM.setMonth(curM.getMonth()+d);renderMonth();};
 window.chW=function(d){curWS.setDate(curWS.getDate()+d*7);renderWeek();};
+
+// ══════════════════════════════════════════════
+// ── 部落格隨筆功能（草綠與淺咖風格） ──
+// ══════════════════════════════════════════════
+const colPosts = collection(db, "posts");
+let blogPosts = [];
+let unsubBlog = null;
+
+// 擴充學生分頁切換
+const origin_sTab = window.sTab;
+window.sTab = function(n) {
+  origin_sTab(n);
+  if (n === 'blog') renderBlogStream();
+};
+
+// 擴充後台分頁切換
+const origin_aTab = window.aTab;
+window.aTab = function(n) {
+  origin_aTab(n);
+  if (n === 'blog') {
+    const dateInput = document.getElementById('post-date');
+    if (dateInput && !dateInput.value) dateInput.value = dStr(new Date());
+    renderAdminBlogList();
+  }
+};
+
+// 控制權限：只有主管理者看得到「✍️ 隨筆發布」分頁
+const origin_applyTabVisibility = applyTabVisibility;
+applyTabVisibility = function() {
+  origin_applyTabVisibility();
+  const blogTab = document.getElementById('atab-blog');
+  if (blogTab) blogTab.style.display = (currentRole === 'superadmin') ? '' : 'none';
+};
+
+// 即時監聽文章資料庫
+function startBlogListener() {
+  if (unsubBlog) return;
+  unsubBlog = onSnapshot(query(colPosts, orderBy("date", "desc")), snap => {
+    blogPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (document.getElementById('sv-blog')?.classList.contains('active')) renderBlogStream();
+    if (document.getElementById('av-blog')?.classList.contains('active')) renderAdminBlogList();
+  });
+}
+
+// 併入系統啟動監聽中
+const origin_startPublicListeners = startPublicListeners;
+startPublicListeners = function() {
+  origin_startPublicListeners();
+  startBlogListener();
+};
+
+// 1. 渲染前台文章列表
+function renderBlogStream() {
+  const container = document.getElementById('blog-posts-stream');
+  if (!container) return;
+
+  if (!blogPosts.length) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:3rem 1rem; color:var(--coffee-dark); background:var(--coffee-light); border-radius:var(--radius-lg); border:1px dashed var(--coffee-mid);">
+        🌿 正在沈澱與書寫近期的生活感悟，敬請期待...
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = blogPosts.map(p => `
+    <div class="blog-entry-card" onclick="window.readPost('${p.id}')">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span class="blog-badge-tag">${p.tag || '身心覺察'}</span>
+        <span class="blog-date-text">📅 ${p.date}</span>
+      </div>
+      <div class="blog-entry-title">${p.title}</div>
+      <div class="blog-entry-snippet">${p.content}</div>
+      <div class="blog-read-more">閱讀全文 <span>›</span></div>
+    </div>
+  `).join('');
+}
+
+// 2. 彈窗沉浸式閱讀全文
+window.readPost = function(id) {
+  const p = blogPosts.find(x => x.id === id);
+  if (!p) return;
+
+  document.getElementById('mo-title').textContent = p.title;
+  document.getElementById('mo-meta').innerHTML = `
+    <div style="display:flex; gap:10px; align-items:center;">
+      <span class="blog-badge-tag">${p.tag || '身心覺察'}</span>
+      <span style="font-size:12px; color:var(--coffee-dark);">發布於 ${p.date}</span>
+    </div>
+  `;
+
+  const paragraphs = p.content.split('\n\n').filter(Boolean);
+  const formattedHTML = paragraphs.length
+    ? paragraphs.map(para => `<p>${para.replace(/\n/g, '<br>')}</p>`).join('')
+    : `<p>${p.content.replace(/\n/g, '<br>')}</p>`;
+
+  document.getElementById('mo-body').innerHTML = `
+    <div class="blog-reading-view">
+      ${formattedHTML}
+    </div>
+    <div style="text-align:center; margin-top:20px; border-top:1px solid var(--bd); padding-top:14px;">
+      <button class="btn-g" style="width:100%; border-color:var(--coffee-mid);" onclick="closeMo()">關閉閱讀</button>
+    </div>
+  `;
+  openMo();
+};
+
+// 3. 後台發布新文章
+window.saveBlogPost = async function() {
+  const title = document.getElementById('post-title').value.trim();
+  const tag = document.getElementById('post-tag').value;
+  const date = document.getElementById('post-date').value || dStr(new Date());
+  const content = document.getElementById('post-content').value.trim();
+  const msg = document.getElementById('blog-admin-msg');
+  const btn = document.getElementById('save-post-btn');
+
+  if (!title || !content) {
+    msg.className = 'err-msg';
+    msg.textContent = '請填寫文章標題與內文！';
+    return;
+  }
+
+  btn.disabled = true; btn.textContent = '發布中…';
+  try {
+    await addDoc(colPosts, {
+      title,
+      tag,
+      date,
+      content,
+      createdAt: nowTs()
+    });
+
+    msg.className = 'sbox';
+    msg.style.padding = '8px';
+    msg.textContent = '✅ 隨筆已成功發布！';
+
+    document.getElementById('post-title').value = '';
+    document.getElementById('post-content').value = '';
+    setTimeout(() => { msg.textContent = ''; msg.className = ''; }, 2500);
+  } catch (e) {
+    msg.className = 'err-msg';
+    msg.textContent = '發布失敗：' + e.message;
+  }
+  btn.disabled = false; btn.textContent = '發布隨筆';
+};
+
+// 4. 後台文章管理列表
+function renderAdminBlogList() {
+  const list = document.getElementById('admin-blog-list');
+  if (!list) return;
+
+  if (!blogPosts.length) {
+    list.innerHTML = '<div style="font-size:13px; color:var(--t2); padding:10px 0;">尚無已發布的隨筆。</div>';
+    return;
+  }
+
+  list.innerHTML = blogPosts.map(p => `
+    <div class="brow" style="margin-bottom:8px; background:var(--coffee-light); border:1px solid var(--coffee-mid);">
+      <div style="flex:1; min-width:0;">
+        <div style="font-weight:700; font-size:14px; color:var(--sgd);">${p.title}</div>
+        <div style="font-size:12px; color:var(--coffee-dark); margin-top:2px;">
+          🏷️ ${p.tag} · 📅 ${p.date}
+        </div>
+      </div>
+      <button class="btn-sm btn-danger" onclick="window.delPost('${p.id}')">🗑 刪除</button>
+    </div>
+  `).join('');
+}
+
+window.delPost = async function(id) {
+  if (!confirm('確定要刪除這篇隨筆嗎？此動作無法復原。')) return;
+  try {
+    await deleteDoc(doc(db, "posts", id));
+  } catch (e) {
+    alert('刪除失敗：' + e.message);
+  }
+};
+
+// ══════════════════════════════════════════════
+// ── 學生資料與隨筆：獨立匯出 / 匯入還原功能 ──
+// ══════════════════════════════════════════════
+
+// 1. 匯出學生資料（Excel 可開 CSV）
+window.exportStudentsCSV = function() {
+  if (!students || !students.length) {
+    alert('目前沒有學生資料可匯出');
+    return;
+  }
+  const headers = ['姓名', '暱稱', '手機', 'Email', '職業', '通用總額', '通用已用', '初級總額', '初級已用', '進階總額', '進階已用', '器具總額', '器具已用', '建立時間'];
+  const rows = students.map(s => [
+    s.name || '',
+    s.nickname || '',
+    `="${s.phone || ''}"`,
+    s.email || '',
+    s.job || '',
+    s.quotaUniversal || 0, s.usedUniversal || 0,
+    s.quotaBeginner || 0,  s.usedBeginner || 0,
+    s.quotaAdvanced || 0,  s.usedAdvanced || 0,
+    s.quotaEquipment || 0, s.usedEquipment || 0,
+    s.createdAt || ''
+  ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `揪你瑜珈_學生名單_${dStr(new Date())}.csv`;
+  link.click();
+};
+
+// 2. 匯出學生完整備份（JSON，含購買明細與堂數）
+window.exportStudentsJSON = function() {
+  if (!students || !students.length) {
+    alert('目前沒有學生資料可匯出');
+    return;
+  }
+  const payload = {
+    type: 'joinyoga_students',
+    exportDate: nowTs(),
+    data: students
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `揪你瑜珈_學生完整備份_${dStr(new Date())}.json`;
+  link.click();
+};
+
+// 3. 匯入還原學生資料（JSON）
+window.importStudentsJSON = async function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = ''; // 清空選擇，允許重複選同一檔案
+
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const list = Array.isArray(parsed) ? parsed : (parsed.data || []);
+
+    if (!list.length || !list[0].phone) {
+      alert('❌ 檔案格式不符，請選擇正確的學生備份 JSON 檔案。');
+      return;
+    }
+
+    const overwrite = confirm(`讀取到 ${list.length} 筆學生資料。\n\n若遇到「手機號碼相同」的現有學生：\n• 按「確定」：以備份檔覆蓋更新該學生資料\n• 按「取消」：僅匯入新學生，跳過已存在的學生`);
+
+    let addedCount = 0, updatedCount = 0, skipCount = 0;
+
+    for (const item of list) {
+      if (!item.name || !item.phone) continue;
+      // 移除舊的 document id 避免寫入錯誤欄位
+      const { id, ...cleanData } = item;
+      const existing = students.find(s => s.phone === cleanData.phone);
+
+      if (existing) {
+        if (overwrite) {
+          await updateDoc(doc(db, "students", existing.id), cleanData);
+          updatedCount++;
+        } else {
+          skipCount++;
+        }
+      } else {
+        await addDoc(colStudents, {
+          ...cleanData,
+          createdAt: cleanData.createdAt || nowTs()
+        });
+        addedCount++;
+      }
+    }
+
+    alert(`✅ 學生資料匯入完成！\n• 新增：${addedCount} 筆\n• 更新：${updatedCount} 筆\n• 跳過：${skipCount} 筆`);
+  } catch (e) {
+    alert('❌ 匯入失敗，請確認檔案是否損壞：' + e.message);
+  }
+};
+
+// 4. 匯出部落格隨筆備份（JSON）
+window.exportPostsJSON = function() {
+  if (!blogPosts || !blogPosts.length) {
+    alert('目前沒有隨筆文章可匯出');
+    return;
+  }
+  const payload = {
+    type: 'joinyoga_posts',
+    exportDate: nowTs(),
+    data: blogPosts
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `揪你瑜珈_隨筆體悟備份_${dStr(new Date())}.json`;
+  link.click();
+};
+
+// 5. 匯入還原部落格隨筆（JSON）
+window.importPostsJSON = async function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const list = Array.isArray(parsed) ? parsed : (parsed.data || []);
+
+    if (!list.length || !list[0].title || !list[0].content) {
+      alert('❌ 檔案格式不符，請選擇正確的隨筆備份 JSON 檔案。');
+      return;
+    }
+
+    if (!confirm(`讀取到 ${list.length} 篇隨筆文章，確定要匯入嗎？\n（系統會自動跳過標題與日期完全相同的重複文章）`)) return;
+
+    let addedCount = 0, skipCount = 0;
+
+    for (const item of list) {
+      if (!item.title || !item.content) continue;
+      const { id, ...cleanPost } = item;
+
+      // 檢查是否已有相同標題與日期的文章
+      const isDuplicate = blogPosts.some(p => p.title === cleanPost.title && p.date === cleanPost.date);
+      if (isDuplicate) {
+        skipCount++;
+        continue;
+      }
+
+      await addDoc(colPosts, {
+        title: cleanPost.title,
+        tag: cleanPost.tag || '身心覺察',
+        date: cleanPost.date || dStr(new Date()),
+        content: cleanPost.content,
+        createdAt: cleanPost.createdAt || nowTs()
+      });
+      addedCount++;
+    }
+
+    alert(`✅ 隨筆匯入完成！\n• 成功匯入：${addedCount} 篇\n• 略過重複：${skipCount} 篇`);
+  } catch (e) {
+    alert('❌ 匯入失敗，請確認檔案是否損壞：' + e.message);
+  }
+};
 
 // ── 啟動 ──
 startPublicListeners();
