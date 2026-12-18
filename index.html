@@ -1,3 +1,12 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>揪你瑜珈｜線上課程預約系統</title>
+</head>
+<body>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;background:#f5f0e8;color:#1a1a1a;font-size:16px}
@@ -414,6 +423,51 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Ar
 .notice-card ul {
   padding-left: 1.2rem;
 }
+/* ── 手機版閱讀體驗與大字級優化 ── */
+@media (max-width: 680px) {
+  .warm-title {
+    font-size: 21px;
+  }
+  .warm-sub {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+  /* 強制手機上卡片變成單欄直排，字體放大 */
+  .plan-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+  .plan-card {
+    padding: 1.35rem;
+  }
+  .plan-name {
+    font-size: 17.5px;
+  }
+  .plan-price {
+    font-size: 21px;
+  }
+  .plan-desc {
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+  .notice-card {
+    padding: 1.25rem 1.35rem;
+  }
+  .notice-card h4 {
+    font-size: 16.5px;
+  }
+  .notice-card p, .notice-card li {
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+  .blog-entry-title {
+    font-size: 18px;
+  }
+  .blog-entry-snippet, .blog-reading-view {
+    font-size: 15px;
+  }
+}
+
 </style>
 
 <!-- ══ 登入頁（含學生註冊）══ -->
